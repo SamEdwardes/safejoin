@@ -60,14 +60,23 @@ message. By default safejoin will raise an error.
 library(safejoin)
 x <- data.frame(key = c("a", "b"), value_x = c(1, 2))
 y <- data.frame(key = c("a", "a"), value_y = c(1, 1))
+print(x)
+#>   key value_x
+#> 1   a       1
+#> 2   b       2
+print(y)
+#>   key value_y
+#> 1   a       1
+#> 2   a       1
 safe_left_join(x, y, by = "key")
 #> Warning: The `relationship` argument of `safe_left_join()` relationship-type as of
 #> safejoin 0.2.0.
 #> ℹ Please use `dplyr::left_join()` instead.
-#> This warning is displayed once every 8 hours.
+#> This warning is displayed once per session.
 #> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
 #> generated.
-#> Error in safe_left_join(x, y, by = "key"): Input data x had 2 rows. After performing the join the data has 3 rows.
+#> Error in `safe_left_join()`:
+#> ! Input data x had 2 rows. After performing the join the data has 3 rows.
 ```
 
 **Warning**:
@@ -100,6 +109,14 @@ as
 ``` r
 x <- data.frame(key = c("a", "b"), value_x = c(1, 2))
 y <- data.frame(key = c("a", "b"), value_y = c(1, 1))
+print(x)
+#>   key value_x
+#> 1   a       1
+#> 2   b       2
+print(y)
+#>   key value_y
+#> 1   a       1
+#> 2   b       1
 safe_left_join(x, y, by = "key")
 #>   key value_x value_y
 #> 1   a       1       1

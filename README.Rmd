@@ -59,6 +59,8 @@ Depending on your need safejoin can raise an error, a warning, or a message. By 
 library(safejoin)
 x <- data.frame(key = c("a", "b"), value_x = c(1, 2))
 y <- data.frame(key = c("a", "a"), value_y = c(1, 1))
+print(x)
+print(y)
 safe_left_join(x, y, by = "key")
 ```
 
@@ -79,6 +81,8 @@ When a join is "safe" `safe_left_join` will have the exact same behavior as [`dp
 ```{r}
 x <- data.frame(key = c("a", "b"), value_x = c(1, 2))
 y <- data.frame(key = c("a", "b"), value_y = c(1, 1))
+print(x)
+print(y)
 safe_left_join(x, y, by = "key")
 ```
 
